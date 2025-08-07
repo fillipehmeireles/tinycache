@@ -30,3 +30,11 @@ TEST(TinyCacheTest, GetCacheTestSuccess) {
   TinyCache::Entry v = cache.value();
   EXPECT_EQ(v.value, "23");
 }
+
+TEST(TinyCacheTest, DelCacheTestSuccess) {
+  TinyCache tc(1);
+  tc.set("first_cache", "23");
+  tc.del("first_cache");
+  auto cache = tc.get("first_cache");
+  EXPECT_FALSE(cache.has_value());
+}

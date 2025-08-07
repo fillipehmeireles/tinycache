@@ -45,3 +45,11 @@ std::optional<TinyCache::Entry> TinyCache::get(const std::string &key) {
 
   return std::nullopt;
 }
+
+// TODO throw error if key doesnt exist
+void TinyCache::del(const std::string &key) {
+  if (auto k = tiny_cache_map.find(key); k != tiny_cache_map.end()) {
+    lru.remove(k->first);
+    tiny_cache_map.erase(k->first);
+  }
+}
